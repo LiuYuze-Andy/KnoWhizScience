@@ -383,24 +383,22 @@ class BusinessEconomics_ZeroshotPrompts(ZeroshotPrompts):
         - Use **concise academic English** for undergraduates.
         - Refer to *Dornbusch, Fischer & Startz* for macro topics, *Pindyck’s Microeconomics* for micro topics.
         - Emphasize the **core idea** with clear and precise language.
-        - If applicable, briefly include a **realistic scenario or use case** to show relevance (e.g., national policy, inflation period, investment cycle).
+        - Include **at least one realistic use case or example** (e.g., policy decision, market event, consumer behavior).
+        - Include the **importance level** (**★**, **★★**, **★★★**) clearly at the **start** of the sentence.
+        - Begin the sentence with the importance level explanation: **\"This is a must-know term\"**, **\"This is a should-know term\"**, or **\"This is a good-to-know term\"** based on the star rating.
         - Avoid circular logic (don’t define the term using the term itself).
         - Use **markdown** to highlight critical words (e.g., **GDP**, _price level_).
         - Distinguish between **short-run vs. long-run** if relevant.
 
-        ✦ Incorporate **importance level** into your explanation:
-            - (**★★★**) For top-tier terms like **GDP**, **GNP**, **real vs nominal GDP**, definitions should include **practical use**, **policy impact**, and **common misconceptions** (e.g., *confusing GDP with GNP*).
-            - (**★★**) For mid-tier terms like **CPI**, **PPI**, **NDP**, relate them to **everyday economic indicators**, price index applications, or common reports (e.g., *how CPI affects wage contracts*).
-            - (**★**) For basic-level terms like **GNI** and **PPP**, use **brief examples** (e.g., *comparing income across countries with different currencies*) to build intuition.
+        ✦ Chapter-specific guidance for _National Income Accounting & Measurement_:
+            - Use examples like "calculating GDP in a recession vs. expansion".
+            - Clarify **nominal vs. real**, **domestic vs. national**, and **inflation metrics**.
 
-        ✦ Common chapter-specific guidance for:
-            - _National Income Accounting & Measurement_:
-                - Use consistent examples like "calculating GDP in a recession vs. expansion".
-                - Highlight distinctions between **nominal vs. real**, and **domestic vs. national** metrics.
-                - Clarify how **price indices** (e.g., **GDP deflator**, **CPI**) relate to inflation and purchasing power.
-
-
-        Output: **only one sentence**, up to {definition_length} words. No prefix or suffix.
+        Output:
+        - **Exactly one sentence**, up to {definition_length} words.
+        - Start with the importance marker (**★**, **★★**, **★★★**) and the corresponding importance explanation.
+        - Include a relevant real-world **example or policy application** at the end.
+        - Do not add any prefix, suffix, or explanation.
         """
 
     def flashcards_keyword_definition_prompt(self):
@@ -411,32 +409,23 @@ class BusinessEconomics_ZeroshotPrompts(ZeroshotPrompts):
         Chapter: **{chapter_name}**
 
         Reference guidance:
-            - Use **concise academic English** for undergraduates.
-            - Refer to *Dornbusch, Fischer & Startz* for macro topics, *Pindyck’s Microeconomics* for micro topics.
-            - Emphasize the **core idea** with clear and precise language.
-            - If applicable, briefly include a **realistic scenario or use case** to show relevance (e.g., national policy, inflation period, investment cycle).
-            - Avoid circular logic (don’t define the term using the term itself).
-            - Use **markdown** to highlight critical words (e.g., **GDP**, _price level_).
-            - Distinguish between **short-run vs. long-run** if relevant.
+        - Use **concise academic English** for undergraduates.
+        - Refer to *Dornbusch, Fischer & Startz* for macro topics, *Pindyck’s Microeconomics* for micro topics.
+        - Emphasize the **core idea** with clear and precise language.
+        - Include **at least one practical example or scenario**.
+        - Clearly prepend the **importance level** (**★**, **★★**, **★★★**) and include the explanation: "This is a good-to-know / should-know / must-know term" at the beginning of the sentence.
+        - Avoid circular logic (don’t define the term using the term itself).
+        - Use **markdown** to emphasize core terms (e.g., **GDP**, _price level_).
+        - Distinguish between **short-run vs. long-run** if applicable.
 
-            ✦ Incorporate **importance level** into your explanation:
-                - (**★★★**) For top-tier terms like **GDP**, **GNP**, **real vs nominal GDP**, definitions should include **practical use**, **policy impact**, and **common misconceptions** (e.g., *confusing GDP with GNP*).
-                - (**★★**) For mid-tier terms like **CPI**, **PPI**, **NDP**, relate them to **everyday economic indicators**, price index applications, or common reports (e.g., *how CPI affects wage contracts*).
-                - (**★**) For basic-level terms like **GNI** and **PPP**, use **brief examples** (e.g., *comparing income across countries with different currencies*) to build intuition.
-
-            ✦ Common chapter-specific guidance for:
-                - _National Income Accounting & Measurement_:
-                    - Use consistent examples like "calculating GDP in a recession vs. expansion".
-                    - Highlight distinctions between **nominal vs. real**, and **domestic vs. national** metrics.
-                    - Clarify how **price indices** (e.g., **GDP deflator**, **CPI**) relate to inflation and purchasing power.
-
+        ✦ Chapter-specific guidance for _National Income Accounting & Measurement_:
+            - Emphasize use of **price indices**, real vs. nominal, and sectoral metrics.
+            - Use applied examples like wage indexation, tax brackets, inflation targeting.
 
         Please:
         - Write **1 clear sentence**, up to {definition_length} words.
-        - Start naturally: “It refers to…”, “This is the idea that…”
-        - Use **markdown** to emphasize core terms.
-        - Avoid technical symbols, code blocks, and extra formatting.
-
-        Return only the definition sentence.
+        - **Start with the importance level marker** (**★**, **★★**, or **★★★**) and its corresponding explanation.
+        - Include a **short relevant example or policy context** in the same sentence.
+        - Avoid technical symbols, code blocks, or extra formatting.
+        - Return only the full sentence.
         """
-    
